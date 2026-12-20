@@ -12,8 +12,8 @@ DROP TABLE IF EXISTS SALES_BY_REGION;
 CREATE TABLE SALES_BY_REGION (
     REGION_ID      VARCHAR(50)    NOT NULL,  -- Region, e.g. MARMARA
     STORE_ID       VARCHAR(50)    NOT NULL,  -- Store, e.g. BURSA
-    BUSINESS_DATE  DATE           NOT NULL,  -- Day of the sales
-    AMOUNT         NUMBER(12, 2),            -- Total sales for the day; can be NULL
+    BUSINESS_DATE  DATE           NOT NULL,  -- Processing day: the pipeline runs that morning
+    AMOUNT         NUMBER(12, 2),            -- Total sales, generated the evening before; can be NULL
     CREATED_AT     TIMESTAMP_NTZ,            -- When the row was first created
     UPDATED_AT     TIMESTAMP_NTZ             -- When the row was last updated
 );
