@@ -28,7 +28,23 @@ The source table `STORES_SOURCE.PUBLIC.SALES` comes from the [store_sales_genera
 From the project root, after the generator has run:
 
 ```bash
-python -m pipelines.load_l0                  # source -> L0, new and changed rows
+python -m pipelines.load_l0                  # source -> L0, rows created or updated yesterday
 python -m pipelines.compare_day 2026-12-20   # optional: L0 rows that differ from L1
 python -m pipelines.load_l1_hashed           # L0 -> L1, overwrites L1
 ```
+
+`load_l0` only takes the rows of the day before. For a missed day, give its date: `python -m pipelines.load_l0 2026-12-20`. For several days, add `--days 5`.
+
+## Corrections
+
+A corrected amount is a new row; L0 and L1 keep the old row too. The current amount is the row with the latest `UPDATED_AT`:
+
+```sql
+SELECT *
+FROM STORES_DW.SALES_L1.SALES_BY_REGION_HASHED
+QUALIFY ROW_NUMBER() OVER (PARTITION BY REGION_ID, STORE_ID, BUSINESS_DATE ORDER BY UPDATED_AT DESC) = 1;
+```
+
+## Tests
+
+`python -m unittest` (needs `pip install "snowflake-snowpark-python[localtest]"`)
