@@ -21,7 +21,7 @@ Run in Snowflake:
 2. `sql/L0_SALES_BY_REGION.sql` (drops and recreates the L0 table)
 3. `sql/L1_SALES_BY_REGION_HASHED.sql` (drops and recreates the L1 table)
 
-The source table `STORES_SOURCE.PUBLIC.SALES` comes from the `store_sales_generator` project.
+The source table `STORES_SOURCE.PUBLIC.SALES` comes from the [store_sales_generator](https://github.com/fahrettin-akbori/store_sales_generator) project.
 
 ## Daily run
 
